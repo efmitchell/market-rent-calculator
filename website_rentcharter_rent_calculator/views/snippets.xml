@@ -14,9 +14,10 @@
 
     <!-- Lists the building block in the website builder. -->
     <template id="snippets" inherit_id="website.snippets" name="Rent calculator snippet">
-        <xpath expr="//div[@id='snippet_structure']/div[hasclass('o_panel_body')]" position="inside">
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
             <t t-snippet="website_rentcharter_rent_calculator.s_rent_calculator"
-               t-thumbnail="/website_rentcharter_rent_calculator/static/description/icon.png"/>
+               string="Rent calculator" group="content"
+               t-image-preview="/website_rentcharter_rent_calculator/static/description/main_screenshot.png"/>
         </xpath>
     </template>
 

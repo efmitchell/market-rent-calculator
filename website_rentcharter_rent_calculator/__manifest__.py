@@ -9,7 +9,7 @@ service: when a visitor enters a postcode and asks for an estimate, their
 browser sends the postcode, property type and number of bedrooms to
 rentcharter.org. Nothing is sent before the visitor asks for an estimate.
     """,
-    "version": "17.0.1.0.0",
+    "version": "18.0.1.0.0",
     "category": "Website/Website",
     "author": "RentCharter",
     "website": "https://rentcharter.org/landlord-rent-calculator",
