@@ -4,7 +4,10 @@
     "description": """
 Adds a "Rent calculator" building block to the website builder. Visitors enter
 a postcode in England and see a suggested monthly rent, a range and a chart.
-The estimate comes from the RentCharter service at rentcharter.org.
+The estimate comes from the RentCharter service at rentcharter.org, an external
+service: when a visitor enters a postcode and asks for an estimate, their
+browser sends the postcode, property type and number of bedrooms to
+rentcharter.org. Nothing is sent before the visitor asks for an estimate.
     """,
     "version": "17.0.1.0.0",
     "category": "Website/Website",
@@ -22,7 +25,7 @@ The estimate comes from the RentCharter service at rentcharter.org.
             "website_rentcharter_rent_calculator/static/src/js/boot.js",
         ],
     },
-    "images": ["static/description/icon.png"],
+    "images": ["static/description/main_screenshot.png"],
     "installable": True,
     "application": False,
 }
