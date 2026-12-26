@@ -13,7 +13,7 @@ It is made by [RentCharter](https://rentcharter.org/landlord-rent-calculator). Y
 | `dist/` | The calculator as one JavaScript file, for any website |
 | `examples/` | A plain HTML page that shows the calculator |
 | `wordpress/` | A WordPress plugin that adds a `[rentcharter_rent_calculator]` shortcode |
-| `odoo/` | An Odoo 17 website addon that adds a "Rent calculator" building block |
+| `odoo/` | An Odoo website addon that adds a "Rent calculator" building block (branches `16.0`, `17.0` and `18.0` hold the version for each Odoo release) |
 
 ## Use it on any website
 
@@ -27,6 +27,8 @@ Paste this where the calculator should appear:
 ```
 
 The script served from rentcharter.org is always the latest version. If you would rather host the file yourself, use `dist/rent-estimator.js` from this repository.
+
+For a fixed version from a CDN, use `https://cdn.jsdelivr.net/gh/efmitchell/market-rent-calculator@1.0.0/dist/rent-estimator.js` as the script address.
 
 The page at [rentcharter.org/landlord-rent-calculator](https://rentcharter.org/landlord-rent-calculator) has a builder that writes this code for you with a live preview.
 

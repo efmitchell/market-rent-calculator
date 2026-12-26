@@ -1,0 +1,33 @@
+{
+  "name": "market-rent-calculator",
+  "version": "1.0.0",
+  "description": "A free market rent calculator for homes in England, as one script for any website. By RentCharter.",
+  "main": "dist/rent-estimator.js",
+  "browser": "dist/rent-estimator.js",
+  "unpkg": "dist/rent-estimator.js",
+  "jsdelivr": "dist/rent-estimator.js",
+  "files": [
+    "dist",
+    "examples"
+  ],
+  "keywords": [
+    "rent",
+    "rent-calculator",
+    "landlord",
+    "letting-agent",
+    "property",
+    "widget",
+    "embed",
+    "england"
+  ],
+  "homepage": "https://rentcharter.org/landlord-rent-calculator",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/efmitchell/market-rent-calculator.git"
+  },
+  "bugs": {
+    "email": "elliot@rentcharter.org"
+  },
+  "author": "RentCharter <elliot@rentcharter.org> (https://rentcharter.org)",
+  "license": "MIT"
+}
