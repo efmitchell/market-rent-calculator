@@ -2,7 +2,7 @@
 /**
  * Removes the plugin's saved settings when it is deleted.
  *
- * @package MarketRentCalculatorByRentCharter
+ * @package RentCharterMarketRentCalculator
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {

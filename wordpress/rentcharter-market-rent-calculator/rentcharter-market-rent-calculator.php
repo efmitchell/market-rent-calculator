@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       Market Rent Calculator by RentCharter
+ * Plugin Name:       RentCharter Market Rent Calculator
  * Plugin URI:        https://rentcharter.org/landlord-rent-calculator
- * Description:       A market rent calculator for homes in England. Add it to any page with the [market_rent_calculator] shortcode.
+ * Description:       A market rent calculator for homes in England. Add it to any page with the [rentcharter_rent_calculator] shortcode.
  * Version:           1.0.0
  * Requires at least: 5.8
  * Requires PHP:      7.2
@@ -10,9 +10,9 @@
  * Author URI:        https://rentcharter.org
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       market-rent-calculator-by-rentcharter
+ * Text Domain:       rentcharter-market-rent-calculator
  *
- * @package MarketRentCalculatorByRentCharter
+ * @package RentCharterMarketRentCalculator
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -65,7 +65,7 @@ function mrcrc_register_script() {
 add_action( 'wp_enqueue_scripts', 'mrcrc_register_script' );
 
 /**
- * The [market_rent_calculator] shortcode.
+ * The [rentcharter_rent_calculator] shortcode.
  *
  * @param array|string $atts Shortcode attributes.
  * @return string
@@ -91,7 +91,7 @@ function mrcrc_shortcode( $atts ) {
 	foreach ( mrcrc_hideable() as $part ) {
 		$defaults[ $part ] = '';
 	}
-	$a = shortcode_atts( $defaults, $atts, 'market_rent_calculator' );
+	$a = shortcode_atts( $defaults, $atts, 'rentcharter_rent_calculator' );
 
 	$data = array();
 
@@ -157,13 +157,13 @@ function mrcrc_shortcode( $atts ) {
 	}
 	$html .= '>';
 	if ( ! empty( $settings['credit'] ) ) {
-		$html .= '<a href="' . esc_url( MRCRC_PAGE_URL ) . '">' . esc_html__( 'Market rent calculator by RentCharter', 'market-rent-calculator-by-rentcharter' ) . '</a>';
+		$html .= '<a href="' . esc_url( MRCRC_PAGE_URL ) . '">' . esc_html__( 'Market rent calculator by RentCharter', 'rentcharter-market-rent-calculator' ) . '</a>';
 	}
 	$html .= '</div>';
 
 	return $html;
 }
-add_shortcode( 'market_rent_calculator', 'mrcrc_shortcode' );
+add_shortcode( 'rentcharter_rent_calculator', 'mrcrc_shortcode' );
 
 /**
  * Registers the setting and cleans what is saved.
@@ -193,7 +193,7 @@ function mrcrc_sanitize_settings( $input ) {
 	$key    = isset( $input['key'] ) ? strtolower( trim( sanitize_text_field( $input['key'] ) ) ) : '';
 
 	if ( '' !== $key && ! preg_match( '/^rk_[a-f0-9]{32}$/', $key ) ) {
-		add_settings_error( MRCRC_OPTION, 'mrcrc_key', __( 'That licence key does not look right. It starts with rk_ and has 32 more characters.', 'market-rent-calculator-by-rentcharter' ) );
+		add_settings_error( MRCRC_OPTION, 'mrcrc_key', __( 'That service key does not look right. It starts with rk_ and has 32 more characters.', 'rentcharter-market-rent-calculator' ) );
 		$key = '';
 	}
 
@@ -210,8 +210,8 @@ function mrcrc_sanitize_settings( $input ) {
  */
 function mrcrc_add_settings_page() {
 	add_options_page(
-		__( 'Market Rent Calculator', 'market-rent-calculator-by-rentcharter' ),
-		__( 'Market Rent Calculator', 'market-rent-calculator-by-rentcharter' ),
+		__( 'Market Rent Calculator', 'rentcharter-market-rent-calculator' ),
+		__( 'Market Rent Calculator', 'rentcharter-market-rent-calculator' ),
 		'manage_options',
 		'mrcrc',
 		'mrcrc_render_settings_page'
@@ -226,7 +226,7 @@ add_action( 'admin_menu', 'mrcrc_add_settings_page' );
  * @return string[]
  */
 function mrcrc_action_links( $links ) {
-	array_unshift( $links, '<a href="' . esc_url( admin_url( 'options-general.php?page=mrcrc' ) ) . '">' . esc_html__( 'Settings', 'market-rent-calculator-by-rentcharter' ) . '</a>' );
+	array_unshift( $links, '<a href="' . esc_url( admin_url( 'options-general.php?page=mrcrc' ) ) . '">' . esc_html__( 'Settings', 'rentcharter-market-rent-calculator' ) . '</a>' );
 	return $links;
 }
 add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'mrcrc_action_links' );
@@ -241,52 +241,52 @@ function mrcrc_render_settings_page() {
 	$s = mrcrc_settings();
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'Market Rent Calculator', 'market-rent-calculator-by-rentcharter' ); ?></h1>
+		<h1><?php esc_html_e( 'Market Rent Calculator', 'rentcharter-market-rent-calculator' ); ?></h1>
 
-		<h2><?php esc_html_e( 'Add the calculator to a page', 'market-rent-calculator-by-rentcharter' ); ?></h2>
-		<p><?php esc_html_e( 'Put this shortcode where the calculator should appear:', 'market-rent-calculator-by-rentcharter' ); ?></p>
-		<p><code>[market_rent_calculator]</code></p>
-		<p><?php esc_html_e( 'To start with a postcode, bedrooms or property type already filled in:', 'market-rent-calculator-by-rentcharter' ); ?></p>
-		<p><code>[market_rent_calculator location="E17" beds="3" type="house"]</code></p>
-		<p><?php esc_html_e( 'The calculator covers homes in England. Its result is an estimate from advertised asking rents, not a valuation or legal advice.', 'market-rent-calculator-by-rentcharter' ); ?></p>
+		<h2><?php esc_html_e( 'Add the calculator to a page', 'rentcharter-market-rent-calculator' ); ?></h2>
+		<p><?php esc_html_e( 'Put this shortcode where the calculator should appear:', 'rentcharter-market-rent-calculator' ); ?></p>
+		<p><code>[rentcharter_rent_calculator]</code></p>
+		<p><?php esc_html_e( 'To start with a postcode, bedrooms or property type already filled in:', 'rentcharter-market-rent-calculator' ); ?></p>
+		<p><code>[rentcharter_rent_calculator location="E17" beds="3" type="house"]</code></p>
+		<p><?php esc_html_e( 'The calculator covers homes in England. Its result is an estimate from advertised asking rents, not a valuation or legal advice.', 'rentcharter-market-rent-calculator' ); ?></p>
 
 		<form method="post" action="options.php">
 			<?php settings_fields( 'mrcrc' ); ?>
-			<h2><?php esc_html_e( 'Settings', 'market-rent-calculator-by-rentcharter' ); ?></h2>
+			<h2><?php esc_html_e( 'Settings', 'rentcharter-market-rent-calculator' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><label for="mrcrc-theme"><?php esc_html_e( 'Colour scheme', 'market-rent-calculator-by-rentcharter' ); ?></label></th>
+					<th scope="row"><label for="mrcrc-theme"><?php esc_html_e( 'Colour scheme', 'rentcharter-market-rent-calculator' ); ?></label></th>
 					<td>
 						<select id="mrcrc-theme" name="<?php echo esc_attr( MRCRC_OPTION ); ?>[theme]">
-							<option value="light" <?php selected( $s['theme'], 'light' ); ?>><?php esc_html_e( 'Light', 'market-rent-calculator-by-rentcharter' ); ?></option>
-							<option value="dark" <?php selected( $s['theme'], 'dark' ); ?>><?php esc_html_e( 'Dark', 'market-rent-calculator-by-rentcharter' ); ?></option>
+							<option value="light" <?php selected( $s['theme'], 'light' ); ?>><?php esc_html_e( 'Light', 'rentcharter-market-rent-calculator' ); ?></option>
+							<option value="dark" <?php selected( $s['theme'], 'dark' ); ?>><?php esc_html_e( 'Dark', 'rentcharter-market-rent-calculator' ); ?></option>
 						</select>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="mrcrc-accent"><?php esc_html_e( 'Accent colour', 'market-rent-calculator-by-rentcharter' ); ?></label></th>
+					<th scope="row"><label for="mrcrc-accent"><?php esc_html_e( 'Accent colour', 'rentcharter-market-rent-calculator' ); ?></label></th>
 					<td>
 						<input id="mrcrc-accent" type="text" class="regular-text" name="<?php echo esc_attr( MRCRC_OPTION ); ?>[accent]" value="<?php echo esc_attr( $s['accent'] ); ?>" placeholder="#2f6df6">
-						<p class="description"><?php esc_html_e( 'A colour code such as #2f6df6. Leave blank for the standard blue.', 'market-rent-calculator-by-rentcharter' ); ?></p>
+						<p class="description"><?php esc_html_e( 'A colour code such as #2f6df6. Leave blank for the standard blue.', 'rentcharter-market-rent-calculator' ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Credit link', 'market-rent-calculator-by-rentcharter' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Credit link', 'rentcharter-market-rent-calculator' ); ?></th>
 					<td>
 						<label>
 							<input type="checkbox" name="<?php echo esc_attr( MRCRC_OPTION ); ?>[credit]" value="1" <?php checked( ! empty( $s['credit'] ) ); ?>>
-							<?php esc_html_e( 'Show "Market rent calculator by RentCharter" under the calculator, with a link to rentcharter.org', 'market-rent-calculator-by-rentcharter' ); ?>
+							<?php esc_html_e( 'Show "Market rent calculator by RentCharter" under the calculator, with a link to rentcharter.org', 'rentcharter-market-rent-calculator' ); ?>
 						</label>
-						<p class="description"><?php esc_html_e( 'The calculator and its rent data are free. The link is how we ask to be credited, and we are grateful to sites that turn it on.', 'market-rent-calculator-by-rentcharter' ); ?></p>
+						<p class="description"><?php esc_html_e( 'The calculator and its rent data are free. The link is how we ask to be credited, and we are grateful to sites that turn it on.', 'rentcharter-market-rent-calculator' ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="mrcrc-key"><?php esc_html_e( 'Premium licence key', 'market-rent-calculator-by-rentcharter' ); ?></label></th>
+					<th scope="row"><label for="mrcrc-key"><?php esc_html_e( 'RentCharter service key', 'rentcharter-market-rent-calculator' ); ?></label></th>
 					<td>
 						<input id="mrcrc-key" type="text" class="regular-text code" name="<?php echo esc_attr( MRCRC_OPTION ); ?>[key]" value="<?php echo esc_attr( $s['key'] ); ?>" autocomplete="off">
 						<p class="description">
-							<?php esc_html_e( 'Optional. A paid licence adds the range of rents the First-tier Tribunal has set for similar homes nearby.', 'market-rent-calculator-by-rentcharter' ); ?>
-							<a href="<?php echo esc_url( MRCRC_PAGE_URL . '#premium' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get a key', 'market-rent-calculator-by-rentcharter' ); ?></a>
+							<?php esc_html_e( 'Optional. Everything in this plugin is free and no part of it is locked. This key only identifies a paid subscription to the rentcharter.org service: it is sent to the service with each lookup, and the service then also returns the range of rents the First-tier Tribunal has set for similar homes nearby.', 'rentcharter-market-rent-calculator' ); ?>
+							<a href="<?php echo esc_url( MRCRC_PAGE_URL . '#premium' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get a key', 'rentcharter-market-rent-calculator' ); ?></a>
 						</p>
 					</td>
 				</tr>

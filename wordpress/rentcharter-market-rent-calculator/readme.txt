@@ -1,4 +1,4 @@
-=== Market Rent Calculator by RentCharter ===
+=== RentCharter Market Rent Calculator ===
 Contributors: rentcharter
 Tags: rent calculator, landlord, letting agent, property, rental
 Requires at least: 5.8
@@ -25,11 +25,11 @@ It suits letting agents, landlord services, property blogs and anyone who writes
 
 Put this shortcode on a page or post:
 
-`[market_rent_calculator]`
+`[rentcharter_rent_calculator]`
 
 Start with details already filled in:
 
-`[market_rent_calculator location="E17" beds="3" type="house"]`
+`[rentcharter_rent_calculator location="E17" beds="3" type="house"]`
 
 **Shortcode options**
 
@@ -51,15 +51,15 @@ Start with details already filled in:
 
 The calculator covers England only. Its result is an estimate from advertised asking rents. It is not a valuation or legal advice.
 
-**Premium**
+**Optional paid service**
 
-An optional paid licence adds the range of rents the First-tier Tribunal has set for similar homes nearby. The free calculator works without it.
+Everything in this plugin is free, and no part of its code is locked or limited. RentCharter also sells a subscription to extra data from its own service: the range of rents the First-tier Tribunal has set for similar homes nearby. If you have a subscription, you can enter its service key in the settings. The key unlocks nothing in the plugin. It is only passed to the rentcharter.org service, which decides what to send back.
 
 == External services ==
 
 This plugin relies on the RentCharter estimate service to work out the rent. The rent data is held by RentCharter and is not included in the plugin.
 
-When a visitor enters a postcode in the calculator, their browser sends a request to `https://rentcharter.org/api/rent-comps`. The request contains the postcode or postcode district, the property type, the number of bedrooms and bathrooms, and the furnishing. If you have entered a premium licence key, it is sent too. As with any web request, the service also receives the visitor's IP address and the address of your site. No request is made until a postcode is entered or you set a starting postcode in the shortcode.
+When a visitor enters a postcode in the calculator, their browser sends a request to `https://rentcharter.org/api/rent-comps`. The request contains the postcode or postcode district, the property type, the number of bedrooms and bathrooms, and the furnishing. If you have entered a RentCharter service key, it is sent too. As with any web request, the service also receives the visitor's IP address and the address of your site. No request is made until a postcode is entered or you set a starting postcode in the shortcode.
 
 The calculator sets no cookies and loads no fonts, trackers or other files from elsewhere.
 
@@ -68,7 +68,7 @@ The service is provided by RentCharter (RENTERDATA LTD): [terms of use](https://
 == Installation ==
 
 1. Install the plugin and activate it.
-2. Add the `[market_rent_calculator]` shortcode to a page or post.
+2. Add the `[rentcharter_rent_calculator]` shortcode to a page or post.
 3. Optional: go to Settings, then Market Rent Calculator, to choose the colours and whether to show the credit link.
 
 == Frequently Asked Questions ==

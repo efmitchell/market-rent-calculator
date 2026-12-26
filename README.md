@@ -12,7 +12,7 @@ It is made by [RentCharter](https://rentcharter.org/landlord-rent-calculator). Y
 | --- | --- |
 | `dist/` | The calculator as one JavaScript file, for any website |
 | `examples/` | A plain HTML page that shows the calculator |
-| `wordpress/` | A WordPress plugin that adds a `[market_rent_calculator]` shortcode |
+| `wordpress/` | A WordPress plugin that adds a `[rentcharter_rent_calculator]` shortcode |
 | `odoo/` | An Odoo 17 website addon that adds a "Rent calculator" building block |
 
 ## Use it on any website
