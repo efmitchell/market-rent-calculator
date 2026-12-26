@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The building block: the calculator draws itself inside the marked element. -->
+    <template id="s_rent_calculator" name="Rent calculator">
+        <section class="s_rent_calculator pt32 pb32">
+            <div class="container">
+                <div data-rent-estimator="">
+                    <a href="https://rentcharter.org/landlord-rent-calculator">Market rent calculator by RentCharter</a>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- Lists the building block in the website builder. -->
+    <template id="snippets" inherit_id="website.snippets" name="Rent calculator snippet">
+        <xpath expr="//div[@id='snippet_structure']/div[hasclass('o_panel_body')]" position="inside">
+            <t t-snippet="website_rentcharter_rent_calculator.s_rent_calculator"
+               t-thumbnail="/website_rentcharter_rent_calculator/static/description/icon.png"/>
+        </xpath>
+    </template>
+
+</odoo>
